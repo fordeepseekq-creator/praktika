@@ -1,0 +1,65 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Оставить отзыв{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-warning text-white text-center py-4 rounded-top-4">
+                    <i class="bi bi-star fs-1"></i>
+                    <h3 class="mb-0 mt-2">Оставить отзыв</h3>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <div class="alert alert-info">
+                        <strong>Курс:</strong> {{ application.course }}<br>
+                        <strong>Дата начала:</strong> {{ application.desired_start_date|date:"d.m.Y" }}
+                    </div>
+                    
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Ваш отзыв</label>
+                            <textarea name="review_text" 
+                                      class="form-control form-control-lg" 
+                                      rows="5"
+                                      placeholder="Напишите подробно о вашем опыте обучения..."
+                                      required>{{ form.review_text.value|default:'' }}</textarea>
+                            {% if form.review_text.errors %}
+                                <div class="text-danger small mt-1">{{ form.review_text.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Оценка (1-5)</label>
+                            <input type="number" 
+                                   name="review_rating" 
+                                   class="form-control form-control-lg"
+                                   min="1" max="5"
+                                   value="{{ form.review_rating.value|default:'' }}"
+                                   required>
+                            {% if form.review_rating.errors %}
+                                <div class="text-danger small mt-1">{{ form.review_rating.errors.0 }}</div>
+                            {% endif %}
+                            <small class="text-muted">1 - ужасно, 5 - отлично</small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-warning btn-lg w-100 py-3">Отправить отзыв</button>
+                        <a href="{% url 'applications_list' %}" class="btn btn-outline-secondary btn-lg w-100 mt-2">Назад</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Новая заявка{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center py-4 rounded-top-4">
+                    <i class="bi bi-pencil-square fs-1"></i>
+                    <h3 class="mb-0 mt-2">Новая заявка на обучение</h3>
+                </div>
+                <div class="card-body p-4">
+                    
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Название курса</label>
+                            <input type="text" 
+                                   name="course" 
+                                   class="form-control form-control-lg" 
+                                   placeholder="Например: Python для начинающих"
+                                   value="{{ form.course.value|default:'' }}"
+                                   required>
+                            {% if form.course.errors %}
+                                <div class="text-danger small mt-1">{{ form.course.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Желаемая дата начала</label>
+                            <input type="date" 
+                                   name="desired_start_date" 
+                                   class="form-control form-control-lg"
+                                   min="{{ today }}"
+                                   value="{{ form.desired_start_date.value|date:'Y-m-d'|default:'' }}"
+                                   required>
+                            {% if form.desired_start_date.errors %}
+                                <div class="text-danger small mt-1">{{ form.desired_start_date.errors.0 }}</div>
+                            {% endif %}
+                            <small class="text-muted">Нельзя выбрать дату в прошлом</small>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Способ оплаты</label>
+                            <select name="payment_method" class="form-control form-control-lg" required>
+                                <option value="">Выберите способ оплаты</option>
+                                <option value="cash" {% if form.payment_method.value == 'cash' %}selected{% endif %}>Наличными</option>
+                                <option value="transfer" {% if form.payment_method.value == 'transfer' %}selected{% endif %}>Переводом по номеру телефона</option>
+                            </select>
+                            {% if form.payment_method.errors %}
+                                <div class="text-danger small mt-1">{{ form.payment_method.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100 py-3">Отправить заявку</button>
+                        <a href="{% url 'applications_list' %}" class="btn btn-outline-secondary btn-lg w-100 mt-2">Отмена</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

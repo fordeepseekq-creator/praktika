@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /login/
+Disallow: /register/
+Disallow: /applications/create/
+Disallow: /admin-panel/
+Allow: /
+
+Sitemap: http://127.0.0.1:8000/sitemap.xml
